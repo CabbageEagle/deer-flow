@@ -17,6 +17,17 @@ from .nodes import (
     research_team_node,
     researcher_node,
 )
+from .opinion_nodes import (
+    anti_echo_forum_node,
+    insight_cluster_node,
+    normalize_dedupe_node,
+    opinion_coordinator_node,
+    opinion_planner_node,
+    opinion_reporter_node,
+    sentiment_risk_node,
+    weibo_collector_node,
+    xhs_collector_node,
+)
 from .types import State
 
 
@@ -52,9 +63,18 @@ def _build_base_graph():
     builder = StateGraph(State)
     builder.add_edge(START, "coordinator")
     builder.add_node("coordinator", coordinator_node)
+    builder.add_node("opinion_coordinator", opinion_coordinator_node)
     builder.add_node("background_investigator", background_investigation_node)
     builder.add_node("planner", planner_node)
     builder.add_node("reporter", reporter_node)
+    builder.add_node("opinion_planner", opinion_planner_node)
+    builder.add_node("weibo_collector", weibo_collector_node)
+    builder.add_node("xhs_collector", xhs_collector_node)
+    builder.add_node("normalize_dedupe", normalize_dedupe_node)
+    builder.add_node("insight_cluster", insight_cluster_node)
+    builder.add_node("sentiment_risk", sentiment_risk_node)
+    builder.add_node("anti_echo_forum", anti_echo_forum_node)
+    builder.add_node("opinion_reporter", opinion_reporter_node)
     builder.add_node("research_team", research_team_node)
     builder.add_node("researcher", researcher_node)
     builder.add_node("analyst", analyst_node)
@@ -67,6 +87,7 @@ def _build_base_graph():
         ["planner", "researcher", "analyst", "coder"],
     )
     builder.add_edge("reporter", END)
+    builder.add_edge("opinion_reporter", END)
     return builder
 
 
