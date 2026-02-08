@@ -28,6 +28,32 @@ class State(MessagesState):
     auto_accepted_plan: bool = False
     enable_background_investigation: bool = True
     background_investigation_results: str = None
+
+    # Opinion monitor workflow state
+    mode: str = ""
+    post_coordinator_goto: str | None = None
+    opinion_topic: str = ""
+    opinion_time_range: dict[str, str] = field(default_factory=dict)
+    opinion_platforms: list[str] = field(
+        default_factory=lambda: ["weibo", "xiaohongshu"]
+    )
+    opinion_plan: dict[str, Any] = field(default_factory=dict)
+    plan: dict[str, Any] = field(default_factory=dict)
+    raw_items: list[dict[str, Any]] = field(default_factory=list)
+    normalized_items: list[dict[str, Any]] = field(default_factory=list)
+    clusters: list[dict[str, Any]] = field(default_factory=list)
+    sentiment: dict[str, Any] = field(default_factory=dict)
+    risks: list[dict[str, Any]] = field(default_factory=list)
+    forum: dict[str, Any] = field(default_factory=dict)
+    evidence: list[dict[str, Any]] = field(default_factory=list)
+    report_markdown: str = ""
+    artifacts: dict[str, Any] = field(default_factory=dict)
+    collection_logs: list[str] = field(default_factory=list)
+    collection_round: int = 0
+    additional_queries: list[str] = field(default_factory=list)
+    max_posts_per_platform: int = 50
+    max_comments_per_post: int = 50
+    depth: str = "standard"
     
     # Citation metadata collected during research
     # Format: List of citation dictionaries with url, title, description, etc.
